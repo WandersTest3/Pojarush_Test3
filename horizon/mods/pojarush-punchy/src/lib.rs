@@ -29,9 +29,9 @@ const SLIDERS: [Slider; 8] = [
     Slider { key: "bob", label: ["Walk bob", "Balanço ao andar", "Balanço ao andar"], default: 0.75, min: 0.0, max: 1.0 },
     Slider { key: "breathe", label: ["Breathing", "Respiração", "Respiração"], default: 1.0, min: 0.0, max: 2.0 },
     Slider { key: "swing", label: ["Swings", "Golpes", "Golpes"], default: 1.5, min: 0.0, max: 2.0 },
-    Slider { key: "size", label: ["Arm size", "Tamanho dos braços", "Tamanho dos braços"], default: 0.75, min: 0.10, max: 1.5 },
-    Slider { key: "x", label: ["Arms sideways", "Braços para os lados", "Braços para os lados"], default: 0.0, min: -0.5, max: 0.5 },
-    Slider { key: "y", label: ["Arms height", "Altura dos braços", "Altura dos braços"], default: 0.0, min: -0.5, max: 0.5 },
+    Slider { key: "size", label: ["Arm size", "Tamanho dos braços", "Tamanho dos braços"], default: 0.40, min: 0.10, max: 1.5 },
+    Slider { key: "x", label: ["Arms sideways", "Braços para os lados", "Braços para os lados"], default: 0.25, min: -0.5, max: 0.5 },
+    Slider { key: "y", label: ["Arms height", "Altura dos braços", "Altura dos braços"], default: -0.20, min: -0.5, max: 0.5 },
     Slider { key: "z", label: ["Arms depth", "Profundidade dos braços", "Profundidade dos braços"], default: 0.0, min: -0.5, max: 0.5 },
 ];
 const OFFSETS: usize = 5;
