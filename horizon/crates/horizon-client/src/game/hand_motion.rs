@@ -141,9 +141,9 @@ pub(super) fn hand(style: &HandStyle, left: bool, item: Option<&str>, attack: f3
 /// field of view: the shoulder below and beside the view, the arm reaching up and inwards. Matched
 /// to Punchy's own first-person view at the mod's default arm size.
 const SHOULDER: Vec3 = Vec3::new(0.80, -0.55, -0.45);
-const ARM_YAW: f32 = 30.0;
+onst ARM_YAW: f32 = 18.0;
 const ARM_PITCH: f32 = 30.0;
-const ARM_ROLL: f32 = 14.0;
+const ARM_ROLL: f32 = 8.0;
 /// The arm size (`render.set-hand-size`) that gives Punchy's proportions.
 const PUNCHY_SIZE: f32 = 0.75;
 
@@ -325,9 +325,9 @@ pub(super) fn grip_of(item: &str, block_lit: bool) -> Grip {
 pub(super) fn in_fist(grip: Grip, left: bool, fist: Vec3, vanilla: Mat4) -> Mat4 {
     let f = if left { -1.0 } else { 1.0 };
     let (k, shift) = match grip {
-        Grip::Tool => (0.62, Vec3::ZERO),
-        Grip::Flat => (0.55, Vec3::new(0.0, -0.05, 0.0)),
-        Grip::Block => (0.80, Vec3::new(f * 0.12, 0.02, -0.15)),
+        Grip::Tool => (0.95, Vec3::ZERO),
+        Grip::Flat => (0.85, Vec3::new(0.0, -0.05, 0.0)),
+        Grip::Block => (1.0, Vec3::new(f * 0.12, 0.02, -0.15)),
         Grip::Strapped => (1.0, Vec3::ZERO),
     };
     let anchor = vanilla.transform_point3(Vec3::ZERO);
@@ -540,7 +540,7 @@ mod tests {
         let fist = Vec3::new(0.59, -0.22, -0.94);
         let tool = in_fist(Grip::Tool, false, fist, vanilla);
         assert!(tool.transform_point3(Vec3::ZERO).abs_diff_eq(fist, 1e-5));
-        assert!((tool.transform_vector3(Vec3::X).length() - 0.62).abs() < 1e-5);
+        assert!((tool.transform_vector3(Vec3::X).length() - 0.95).abs() < 1e-5);
         let block = in_fist(Grip::Block, false, fist, vanilla).transform_point3(Vec3::ZERO);
         assert!(block.z < fist.z && block.x > fist.x);
         let left = in_fist(Grip::Block, true, fist * Vec3::new(-1.0, 1.0, 1.0), vanilla).transform_point3(Vec3::ZERO);
